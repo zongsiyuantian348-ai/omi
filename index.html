@@ -185,13 +185,13 @@ import {getDatabase,ref,set,get,update,onValue,remove,onDisconnect,runTransactio
 
 /* ===== Firebase設定：Firebaseコンソールのウェブアプリ設定を入力 ===== */
 const firebaseConfig={
- apiKey:"ここにapiKey",
+ apiKey:"AIzaSyAbDFAvbMb7HojeMl-2xdy4KoEJouoHAac",
  authDomain:"northkoreagame-6821f.firebaseapp.com",
  databaseURL:"https://northkoreagame-6821f-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId:"northkoreagame-6821f",
  storageBucket:"northkoreagame-6821f.firebasestorage.app",
- messagingSenderId:"ここにmessagingSenderId",
- appId:"ここにappId"
+ messagingSenderId:"391144498860",
+ appId:"1:391144498860:web:0ddbc0955682473d356109"
 };
 /* ================================================================= */
 
@@ -418,7 +418,8 @@ function addCave(x,z,id){
  // 地上入口は非表示。シャベルで掘り当てた時だけ姿を現す。
  world.add(g);g.position.set(x,y,z);g.visible=false;
  const caveRecord={id,x,z,y,group:g,insideX:x,insideZ:z+4,exitZ:z+1.8,discovered:false};caveEntrances.push(caveRecord);const clue=new THREE.Group();world.add(clue);clue.position.set(x,y+.025,z);for(let n=0;n<7;n++){const a=n/7*Math.PI*2,r=rand(1.35,2.05),rock=addMesh(new THREE.DodecahedronGeometry(rand(.16,.28),0),mat(0x6e7165),Math.cos(a)*r,.05,Math.sin(a)*r,clue);rock.scale.y=.42;}
- caveRecord.reveal=()=>{if(caveRecord.discovered)return;caveRecord.discovered=true;g.visible=true;addMesh(new THREE.ConeGeometry(2.2,3.6,7),stone,0,1.65,0,g);addMesh(new THREE.BoxGeometry(2.25,1.8,.55),dark,0,.9,1.12,g);addMesh(new THREE.BoxGeometry(2.5,.25,.7),edge,0,1.85,1.08,g);for(const side of [-1,1])addMesh(new THREE.DodecahedronGeometry(.9,1),stone,side*1.45,.45,.75,g);toast('洞窟の入口を発見！近づいて入ろう');};
+ caveRecord.reveal=()=>{if(caveRecord.discovered)return;caveRecord.discovered=true;g.visible=true;addMesh(new THREE.ConeGeometry(2.2,3.6,7),stone,0,1.65,0,g);addMesh(new T
+ HREE.BoxGeometry(2.25,1.8,.55),dark,0,.9,1.12,g);addMesh(new THREE.BoxGeometry(2.5,.25,.7),edge,0,1.85,1.08,g);for(const side of [-1,1])addMesh(new THREE.DodecahedronGeometry(.9,1),stone,side*1.45,.45,.75,g);toast('洞窟の入口を発見！近づいて入ろう');};
  // 広い地下洞窟。入口側は中央を空け、左右に岩壁を配置する。
  const room=new THREE.Group();world.add(room);room.position.set(x,y-13,z+12);
  const floorMat=mat(0x424b45),wallMat=mat(0x4c554e),ceilingMat=mat(0x242e29);
@@ -766,7 +767,8 @@ function renderInventory(){renderBagItems();renderCraftList();updateArmorUI()}
 function createPlacementGhost(){
  if(!placement)return;
  const b={id:"preview",kind:placement.kind,x:0,y:0,z:0};
- const old=buildings.preview;if(old){world.remove(old);delete buildings.preview}
+ const old=buildings.preview;if(old){world.remove(ol
+d);delete buildings.preview}
  placeBuilding(b,true);placement.ghost=buildings.preview;
  placement.ghost.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.48;o.material.depthWrite=false}});
 }
